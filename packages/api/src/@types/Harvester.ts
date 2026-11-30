@@ -28,6 +28,9 @@ type HarvesterInfo = {
   syncing?: HarvesterSyncingStatus;
   totalPlotSize: number;
   totalEffectivePlotSize: number;
+  // Missing when connected to a farmer that predates the PoS v1/v2 split
+  totalEffectivePlotSizeV1?: number;
+  totalEffectivePlotSizeV2?: number;
   plots: Plot[];
   harvestingMode?: HarvestingMode;
 };
