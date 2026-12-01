@@ -3441,7 +3441,7 @@ msgstr "Lisää Plot NFT"
 msgid "Add CAT wallets to have more options"
 msgstr "Lisää CAT-lompakkoja saadaksesi lisää vaihtoehtoja"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:106
+#: src/components/walletConnect/WalletConnectConnections.tsx:152
 msgid "Add Connection"
 msgstr "Lisää Yhteys"
 
@@ -3662,6 +3662,10 @@ msgstr "Oletko varma, että haluat tyhjentää NFT-välimuistin?"
 #: src/components/plotNFT/PlotNFTCard.tsx:115
 msgid "Are you sure you want to delete unconfirmed transactions?"
 msgstr "Haluatko varmasti poistaa nämä vahvistamattomat transaktiot?"
+
+#: src/components/walletConnect/WalletConnectConnections.tsx:59
+msgid "Are you sure you want to disconnect all connected applications? You will need to pair each application again to reconnect."
+msgstr ""
 
 #: src/components/fullNode/FullNodeCloseConnection.tsx:28
 #~ msgid "Are you sure you want to disconnect?"
@@ -3918,6 +3922,7 @@ msgstr "Välimuistin koko (GB)"
 #: src/components/signVerify/VerifyMessage.tsx:271
 #: src/components/vcs/VCEditTitle.tsx:76
 #: src/components/vcs/VCRevokeDialog.tsx:28
+#: src/components/walletConnect/WalletConnectConnections.tsx:56
 #: src/hooks/useOpenUnsafeLink.tsx:62
 msgid "Cancel"
 msgstr "Peru"
@@ -4239,7 +4244,7 @@ msgstr "Yhdistä pooliin"
 msgid "Connected"
 msgstr "Yhdistetty"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:65
+#: src/components/walletConnect/WalletConnectConnections.tsx:94
 msgid "Connected Applications"
 msgstr "Yhdistetyt Sovellukset"
 
@@ -4731,9 +4736,15 @@ msgid "Disable NUMA"
 msgstr "Poista NUMA Käytöstä"
 
 #: src/components/settings/SettingsIntegration.tsx:178
-#: src/components/walletConnect/WalletConnectConnections.tsx:91
+#: src/components/walletConnect/WalletConnectConnections.tsx:120
 msgid "Disconnect"
 msgstr "Katkaise Yhteys"
+
+#: src/components/walletConnect/WalletConnectConnections.tsx:54
+#: src/components/walletConnect/WalletConnectConnections.tsx:55
+#: src/components/walletConnect/WalletConnectConnections.tsx:149
+msgid "Disconnect All"
+msgstr ""
 
 #: src/components/offers/OfferManager.tsx:290
 msgid "Display Offer Data"
@@ -4859,7 +4870,7 @@ msgstr ""
 msgid "Earned"
 msgstr "Saatu"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:83
+#: src/components/walletConnect/WalletConnectConnections.tsx:112
 msgid "Edit"
 msgstr ""
 
@@ -4937,7 +4948,7 @@ msgid "Enable Verifiable Credentials"
 msgstr "Ota Käyttöön Todennettavat Kredntiaalit"
 
 #: src/components/settings/SettingsIntegration.tsx:103
-#: src/components/walletConnect/WalletConnectConnections.tsx:110
+#: src/components/walletConnect/WalletConnectConnections.tsx:157
 msgid "Enable WalletConnect"
 msgstr "Ota WalletConnect Käyttöön"
 
@@ -9465,7 +9476,7 @@ msgstr "Tuntematon"
 msgid "Unknown App - {0}"
 msgstr "Tuntematon Sovellus - {0}"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:75
+#: src/components/walletConnect/WalletConnectConnections.tsx:104
 #: src/components/walletConnect/WalletConnectMetadata.tsx:17
 msgid "Unknown Application"
 msgstr "Tuntematon Sovellus"

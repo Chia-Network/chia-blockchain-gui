@@ -3438,7 +3438,7 @@ msgstr "Pridať NFT poľa"
 msgid "Add CAT wallets to have more options"
 msgstr "Pridajte CAT peňaženky, aby ste mali viac možností"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:106
+#: src/components/walletConnect/WalletConnectConnections.tsx:152
 msgid "Add Connection"
 msgstr "Pridať pripojenie"
 
@@ -3659,6 +3659,10 @@ msgstr ""
 #: src/components/plotNFT/PlotNFTCard.tsx:115
 msgid "Are you sure you want to delete unconfirmed transactions?"
 msgstr "Naozaj chcete odstrániť nepotvrdené transakcie?"
+
+#: src/components/walletConnect/WalletConnectConnections.tsx:59
+msgid "Are you sure you want to disconnect all connected applications? You will need to pair each application again to reconnect."
+msgstr ""
 
 #: src/components/fullNode/FullNodeCloseConnection.tsx:28
 #~ msgid "Are you sure you want to disconnect?"
@@ -3915,6 +3919,7 @@ msgstr "Veľkosť vyrovnávacej pamäte (GB)"
 #: src/components/signVerify/VerifyMessage.tsx:271
 #: src/components/vcs/VCEditTitle.tsx:76
 #: src/components/vcs/VCRevokeDialog.tsx:28
+#: src/components/walletConnect/WalletConnectConnections.tsx:56
 #: src/hooks/useOpenUnsafeLink.tsx:62
 msgid "Cancel"
 msgstr ""
@@ -4236,7 +4241,7 @@ msgstr "Pripojiť k združeniu"
 msgid "Connected"
 msgstr "Pripojené"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:65
+#: src/components/walletConnect/WalletConnectConnections.tsx:94
 msgid "Connected Applications"
 msgstr "Pripojené aplikácie"
 
@@ -4728,8 +4733,14 @@ msgid "Disable NUMA"
 msgstr "Zakázať NUMA"
 
 #: src/components/settings/SettingsIntegration.tsx:178
-#: src/components/walletConnect/WalletConnectConnections.tsx:91
+#: src/components/walletConnect/WalletConnectConnections.tsx:120
 msgid "Disconnect"
+msgstr ""
+
+#: src/components/walletConnect/WalletConnectConnections.tsx:54
+#: src/components/walletConnect/WalletConnectConnections.tsx:55
+#: src/components/walletConnect/WalletConnectConnections.tsx:149
+msgid "Disconnect All"
 msgstr ""
 
 #: src/components/offers/OfferManager.tsx:290
@@ -4856,7 +4867,7 @@ msgstr ""
 msgid "Earned"
 msgstr ""
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:83
+#: src/components/walletConnect/WalletConnectConnections.tsx:112
 msgid "Edit"
 msgstr ""
 
@@ -4934,7 +4945,7 @@ msgid "Enable Verifiable Credentials"
 msgstr ""
 
 #: src/components/settings/SettingsIntegration.tsx:103
-#: src/components/walletConnect/WalletConnectConnections.tsx:110
+#: src/components/walletConnect/WalletConnectConnections.tsx:157
 msgid "Enable WalletConnect"
 msgstr ""
 
@@ -9462,7 +9473,7 @@ msgstr "Neznámy"
 msgid "Unknown App - {0}"
 msgstr ""
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:75
+#: src/components/walletConnect/WalletConnectConnections.tsx:104
 #: src/components/walletConnect/WalletConnectMetadata.tsx:17
 msgid "Unknown Application"
 msgstr ""

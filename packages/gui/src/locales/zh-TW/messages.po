@@ -3441,7 +3441,7 @@ msgstr "新增一塊農場"
 msgid "Add CAT wallets to have more options"
 msgstr "添加 CAT 錢包以獲得更多選項"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:106
+#: src/components/walletConnect/WalletConnectConnections.tsx:152
 msgid "Add Connection"
 msgstr "新增連線"
 
@@ -3662,6 +3662,10 @@ msgstr "您確定要刪除 NFT 快取嗎？"
 #: src/components/plotNFT/PlotNFTCard.tsx:115
 msgid "Are you sure you want to delete unconfirmed transactions?"
 msgstr "您確定要刪除未確認的交易嗎？"
+
+#: src/components/walletConnect/WalletConnectConnections.tsx:59
+msgid "Are you sure you want to disconnect all connected applications? You will need to pair each application again to reconnect."
+msgstr ""
 
 #: src/components/fullNode/FullNodeCloseConnection.tsx:28
 #~ msgid "Are you sure you want to disconnect?"
@@ -3918,6 +3922,7 @@ msgstr "快取大小（GB）"
 #: src/components/signVerify/VerifyMessage.tsx:271
 #: src/components/vcs/VCEditTitle.tsx:76
 #: src/components/vcs/VCRevokeDialog.tsx:28
+#: src/components/walletConnect/WalletConnectConnections.tsx:56
 #: src/hooks/useOpenUnsafeLink.tsx:62
 msgid "Cancel"
 msgstr "取消"
@@ -4239,7 +4244,7 @@ msgstr "連線至農會"
 msgid "Connected"
 msgstr "已連線"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:65
+#: src/components/walletConnect/WalletConnectConnections.tsx:94
 msgid "Connected Applications"
 msgstr "已連接的應用程式"
 
@@ -4731,9 +4736,15 @@ msgid "Disable NUMA"
 msgstr "禁用 NUMA"
 
 #: src/components/settings/SettingsIntegration.tsx:178
-#: src/components/walletConnect/WalletConnectConnections.tsx:91
+#: src/components/walletConnect/WalletConnectConnections.tsx:120
 msgid "Disconnect"
 msgstr "中斷連線"
+
+#: src/components/walletConnect/WalletConnectConnections.tsx:54
+#: src/components/walletConnect/WalletConnectConnections.tsx:55
+#: src/components/walletConnect/WalletConnectConnections.tsx:149
+msgid "Disconnect All"
+msgstr ""
 
 #: src/components/offers/OfferManager.tsx:290
 msgid "Display Offer Data"
@@ -4859,7 +4870,7 @@ msgstr ""
 msgid "Earned"
 msgstr "累計收益"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:83
+#: src/components/walletConnect/WalletConnectConnections.tsx:112
 msgid "Edit"
 msgstr ""
 
@@ -4937,7 +4948,7 @@ msgid "Enable Verifiable Credentials"
 msgstr "啟用可驗證憑證"
 
 #: src/components/settings/SettingsIntegration.tsx:103
-#: src/components/walletConnect/WalletConnectConnections.tsx:110
+#: src/components/walletConnect/WalletConnectConnections.tsx:157
 msgid "Enable WalletConnect"
 msgstr "啟用 WalletConnect"
 
@@ -9465,7 +9476,7 @@ msgstr "未知"
 msgid "Unknown App - {0}"
 msgstr "未知應用程式 - {0}"
 
-#: src/components/walletConnect/WalletConnectConnections.tsx:75
+#: src/components/walletConnect/WalletConnectConnections.tsx:104
 #: src/components/walletConnect/WalletConnectMetadata.tsx:17
 msgid "Unknown Application"
 msgstr "未知應用程式"
