@@ -1,4 +1,4 @@
-import { Flex, Loading, useOpenDialog, More, MenuItem, useShowError } from '@chia-network/core';
+import { ConfirmDialog, Flex, Loading, useOpenDialog, More, MenuItem, useShowError } from '@chia-network/core';
 import { Trans } from '@lingui/macro';
 import {
   CheckCircleTwoTone as CheckCircleTwoToneIcon,
@@ -43,6 +43,35 @@ export default function WalletConnectConnections(props: WalletConnectConnections
       await disconnectPair(topic);
     } catch (error) {
       showError(error);
+    }
+  }
+
+  async function handleDisconnectAll() {
+    onClose?.();
+
+    const confirmed = await openDialog(
+      <ConfirmDialog
+        title={<Trans>Disconnect All</Trans>}
+        confirmTitle={<Trans>Disconnect All</Trans>}
+        cancelTitle={<Trans>Cancel</Trans>}
+        confirmColor="danger"
+      >
+        <Trans>
+          Are you sure you want to disconnect all connected applications? You will need to pair each application again
+          to reconnect.
+        </Trans>
+      </ConfirmDialog>,
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    // attempt every pair, even if disconnecting one of them fails
+    const results = await Promise.allSettled(pairs.map((pair) => disconnectPair(pair.topic)));
+    const failed = results.find((result): result is PromiseRejectedResult => result.status === 'rejected');
+    if (failed) {
+      showError(failed.reason);
     }
   }
 
@@ -100,11 +129,29 @@ export default function WalletConnectConnections(props: WalletConnectConnections
 
       <Divider />
 
-      <Flex justifyContent="flex-end" paddingX={2} paddingY={1.5}>
+      <Flex justifyContent="flex-end" gap={1} paddingX={2} paddingY={1.5}>
         {enabled ? (
-          <Button onClick={handleAddConnection} variant="outlined" color="primary" size="small" disabled={isLoading}>
-            <Trans>Add Connection</Trans>
-          </Button>
+          <>
+            <Button
+              onClick={handleDisconnectAll}
+              variant="outlined"
+              color="error"
+              size="small"
+              disabled={isLoading || pairs.length === 0}
+              // some themes override outlined button colors, so color="error" alone is not enough
+              sx={{
+                '&:not(.Mui-disabled), &:not(.Mui-disabled):hover': {
+                  color: 'error.main',
+                  borderColor: 'error.main',
+                },
+              }}
+            >
+              <Trans>Disconnect All</Trans>
+            </Button>
+            <Button onClick={handleAddConnection} variant="outlined" color="primary" size="small" disabled={isLoading}>
+              <Trans>Add Connection</Trans>
+            </Button>
+          </>
         ) : (
           <Button onClick={handleEnableWalletConnect} variant="outlined" color="primary" size="small">
             <Trans>Enable WalletConnect</Trans>
