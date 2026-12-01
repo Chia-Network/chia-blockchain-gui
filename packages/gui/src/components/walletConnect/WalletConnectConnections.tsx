@@ -1,4 +1,4 @@
-import { Flex, Loading, useOpenDialog, More, MenuItem, useShowError } from '@chia-network/core';
+import { ConfirmDialog, Flex, Loading, useOpenDialog, More, MenuItem, useShowError } from '@chia-network/core';
 import { Trans } from '@lingui/macro';
 import {
   CheckCircleTwoTone as CheckCircleTwoToneIcon,
@@ -48,6 +48,24 @@ export default function WalletConnectConnections(props: WalletConnectConnections
 
   async function handleDisconnectAll() {
     onClose?.();
+
+    const confirmed = await openDialog(
+      <ConfirmDialog
+        title={<Trans>Disconnect All</Trans>}
+        confirmTitle={<Trans>Disconnect All</Trans>}
+        cancelTitle={<Trans>Cancel</Trans>}
+        confirmColor="danger"
+      >
+        <Trans>
+          Are you sure you want to disconnect all connected applications? You will need to pair each application again
+          to reconnect.
+        </Trans>
+      </ConfirmDialog>,
+    );
+
+    if (!confirmed) {
+      return;
+    }
 
     // attempt every pair, even if disconnecting one of them fails
     const results = await Promise.allSettled(pairs.map((pair) => disconnectPair(pair.topic)));
