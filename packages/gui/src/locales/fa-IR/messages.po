@@ -3336,6 +3336,14 @@ msgstr "<0>درحال بارگزاری...</0>{0}%"
 #~ msgid "<0>Need some XCH?</0>"
 #~ msgstr "<0>Need some XCH?</0>"
 
+#: src/components/farm/card/PosSpace.tsx:25
+msgid "<0>PoS v1:</0> <1/>"
+msgstr ""
+
+#: src/components/farm/card/PosSpace.tsx:33
+msgid "<0>PoS v2:</0> <1/>"
+msgstr ""
+
 #: src/components/nfts/gallery/NFTGallery.tsx:369
 msgid "<0>Showing</0> {0} <1>of</1> {1}  <2>items</2>"
 msgstr "<0>نمایش</0> {0} <1>از</1> {1} <2>موارد</2>"
@@ -3804,7 +3812,7 @@ msgstr "قبل از شروع ایجاد پلات، مطمئن شوید که حد
 msgid "Below are the current block challenges. You may or may not have a proof of space for these challenges. These blocks do not currently contain a proof of time."
 msgstr "در زیر چالش های فعلی بلاک آورده شده. ممکن است برای این چالش ها مدرکی برای اثبات فضا داشته یا نداشته باشید. این بلاک ها در حال حاضر حاوی اثبات زمان نیستند."
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:16
+#: src/components/farm/card/TotalNetworkSpace.tsx:26
 msgid "Best estimate over last 24 hours"
 msgstr "بهترین تخمین در 24 ساعت گذشته"
 
@@ -5052,11 +5060,11 @@ msgstr "مقدار تخمینی روزانه چیا"
 msgid "Estimated monthly XCH"
 msgstr "مقدار تخمینی ماهانه چیا"
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:14
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:18
 msgid "Estimated Network Space"
 msgstr "فضای تخمینی شبکه"
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:15
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:19
 msgid "Estimated sum of all the plotted disk space of all farmers in the network"
 msgstr "مجموع تخمینی تمام فضای پلاتهای ساخته شده همه فارمرها در شبکه"
 
@@ -5226,7 +5234,7 @@ msgstr "پاداشهای فارم کردن"
 msgid "Farming Rewards History"
 msgstr "تاریخچه پاداشهای فارم کردن"
 
-#: src/components/farm/card/TotalSizeOfPlots.tsx:12
+#: src/components/farm/card/TotalSizeOfPlots.tsx:15
 msgid "Farming Space"
 msgstr "فضای فارم کردن"
 
@@ -9251,7 +9259,7 @@ msgstr "مجموع تکرارها"
 msgid "Total iterations since the start of the blockchain"
 msgstr "تعداد کل تکرارها از زمان شروع بلاک چین"
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:13
+#: src/components/farm/card/TotalNetworkSpace.tsx:17
 msgid "Total Netspace"
 msgstr "مجموع فضای شبکه"
 

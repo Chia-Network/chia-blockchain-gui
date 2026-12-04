@@ -3336,6 +3336,14 @@ msgstr ""
 #~ msgid "<0>Need some XCH?</0>"
 #~ msgstr "<0>Need some XCH?</0>"
 
+#: src/components/farm/card/PosSpace.tsx:25
+msgid "<0>PoS v1:</0> <1/>"
+msgstr ""
+
+#: src/components/farm/card/PosSpace.tsx:33
+msgid "<0>PoS v2:</0> <1/>"
+msgstr ""
+
 #: src/components/nfts/gallery/NFTGallery.tsx:369
 msgid "<0>Showing</0> {0} <1>of</1> {1}  <2>items</2>"
 msgstr ""
@@ -3804,7 +3812,7 @@ msgstr ""
 msgid "Below are the current block challenges. You may or may not have a proof of space for these challenges. These blocks do not currently contain a proof of time."
 msgstr "以下が現在のブロックチャレンジです。これらのチャレンジに当てはまる空間証明を持っている場合があります。これらのブロックには現在、時間証明が付いていません。"
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:16
+#: src/components/farm/card/TotalNetworkSpace.tsx:26
 msgid "Best estimate over last 24 hours"
 msgstr "過去24時間を基に推定"
 
@@ -5052,11 +5060,11 @@ msgstr ""
 msgid "Estimated monthly XCH"
 msgstr ""
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:14
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:18
 msgid "Estimated Network Space"
 msgstr "推定ネットワーク容量"
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:15
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:19
 msgid "Estimated sum of all the plotted disk space of all farmers in the network"
 msgstr "ネットワーク上の全農家が耕した全容量の推定値"
 
@@ -5226,7 +5234,7 @@ msgstr ""
 msgid "Farming Rewards History"
 msgstr ""
 
-#: src/components/farm/card/TotalSizeOfPlots.tsx:12
+#: src/components/farm/card/TotalSizeOfPlots.tsx:15
 msgid "Farming Space"
 msgstr ""
 
@@ -9250,7 +9258,7 @@ msgstr "全評価回数"
 msgid "Total iterations since the start of the blockchain"
 msgstr "ブロックチェーンの開始からの合計評価回数"
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:13
+#: src/components/farm/card/TotalNetworkSpace.tsx:17
 msgid "Total Netspace"
 msgstr ""
 

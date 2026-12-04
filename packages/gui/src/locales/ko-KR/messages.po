@@ -3336,6 +3336,14 @@ msgstr ""
 #~ msgid "<0>Need some XCH?</0>"
 #~ msgstr "<0>Need some XCH?</0>"
 
+#: src/components/farm/card/PosSpace.tsx:25
+msgid "<0>PoS v1:</0> <1/>"
+msgstr ""
+
+#: src/components/farm/card/PosSpace.tsx:33
+msgid "<0>PoS v2:</0> <1/>"
+msgstr ""
+
 #: src/components/nfts/gallery/NFTGallery.tsx:369
 msgid "<0>Showing</0> {0} <1>of</1> {1}  <2>items</2>"
 msgstr ""
@@ -3804,7 +3812,7 @@ msgstr ""
 msgid "Below are the current block challenges. You may or may not have a proof of space for these challenges. These blocks do not currently contain a proof of time."
 msgstr "아래는 현재 도전중인 블록입니다. 당신은 이 도전에 대한 공간증명을 가지고 있거나 가지고 있지 않을 수 있습니다. 이 블록들은 현재 시간 증명은 포함하지 않습니다."
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:16
+#: src/components/farm/card/TotalNetworkSpace.tsx:26
 msgid "Best estimate over last 24 hours"
 msgstr "지난 24시간 동안의 최적 예측값입니다."
 
@@ -5052,11 +5060,11 @@ msgstr ""
 msgid "Estimated monthly XCH"
 msgstr ""
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:14
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:18
 msgid "Estimated Network Space"
 msgstr ""
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:15
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:19
 msgid "Estimated sum of all the plotted disk space of all farmers in the network"
 msgstr "전체 네트워크 사용자의 디스크 크기 총합"
 
@@ -5226,7 +5234,7 @@ msgstr ""
 msgid "Farming Rewards History"
 msgstr ""
 
-#: src/components/farm/card/TotalSizeOfPlots.tsx:12
+#: src/components/farm/card/TotalSizeOfPlots.tsx:15
 msgid "Farming Space"
 msgstr ""
 
@@ -9247,7 +9255,7 @@ msgstr "총 반복"
 msgid "Total iterations since the start of the blockchain"
 msgstr "블록체인 시작 후 총 반복"
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:13
+#: src/components/farm/card/TotalNetworkSpace.tsx:17
 msgid "Total Netspace"
 msgstr ""
 

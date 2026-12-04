@@ -3336,6 +3336,14 @@ msgstr "<0>Loading...</0> {0}%"
 #~ msgid "<0>Need some XCH?</0>"
 #~ msgstr "<0>Need some XCH?</0>"
 
+#: src/components/farm/card/PosSpace.tsx:25
+msgid "<0>PoS v1:</0> <1/>"
+msgstr ""
+
+#: src/components/farm/card/PosSpace.tsx:33
+msgid "<0>PoS v2:</0> <1/>"
+msgstr ""
+
 #: src/components/nfts/gallery/NFTGallery.tsx:369
 msgid "<0>Showing</0> {0} <1>of</1> {1}  <2>items</2>"
 msgstr "<0>Showing</0> {0} <1>of</1> {1}  <2>items</2>"
@@ -3804,7 +3812,7 @@ msgstr "Before beginning the plotting process, ensure that you have at least 128
 msgid "Below are the current block challenges. You may or may not have a proof of space for these challenges. These blocks do not currently contain a proof of time."
 msgstr "Below are the current block challenges. You may or may not have a proof of space for these challenges. These blocks do not currently contain a proof of time."
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:16
+#: src/components/farm/card/TotalNetworkSpace.tsx:26
 msgid "Best estimate over last 24 hours"
 msgstr "Best estimate over last 24 hours"
 
@@ -5052,11 +5060,11 @@ msgstr "Estimated daily XCH"
 msgid "Estimated monthly XCH"
 msgstr "Estimated monthly XCH"
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:14
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:18
 msgid "Estimated Network Space"
 msgstr "Estimated Network Space"
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:15
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:19
 msgid "Estimated sum of all the plotted disk space of all farmers in the network"
 msgstr "Estimated sum of all the plotted disk space of all farmers in the network"
 
@@ -5226,7 +5234,7 @@ msgstr "Farming Rewards"
 msgid "Farming Rewards History"
 msgstr "Farming Rewards History"
 
-#: src/components/farm/card/TotalSizeOfPlots.tsx:12
+#: src/components/farm/card/TotalSizeOfPlots.tsx:15
 msgid "Farming Space"
 msgstr "Farming Space"
 
@@ -9251,7 +9259,7 @@ msgstr "Total Iterations"
 msgid "Total iterations since the start of the blockchain"
 msgstr "Total iterations since the start of the blockchain"
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:13
+#: src/components/farm/card/TotalNetworkSpace.tsx:17
 msgid "Total Netspace"
 msgstr "Total Netspace"
 

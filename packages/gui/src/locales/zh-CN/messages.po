@@ -3338,6 +3338,14 @@ msgstr "<0>载入中...</0> {0}%"
 #~ msgid "<0>Need some XCH?</0>"
 #~ msgstr "<0>Need some XCH?</0>"
 
+#: src/components/farm/card/PosSpace.tsx:25
+msgid "<0>PoS v1:</0> <1/>"
+msgstr ""
+
+#: src/components/farm/card/PosSpace.tsx:33
+msgid "<0>PoS v2:</0> <1/>"
+msgstr ""
+
 #: src/components/nfts/gallery/NFTGallery.tsx:369
 msgid "<0>Showing</0> {0} <1>of</1> {1}  <2>items</2>"
 msgstr "<0>显示</0> {0} <1>/</1> {1}  <2>项</2>"
@@ -3806,7 +3814,7 @@ msgstr "在开始之前，请确保至少有128GB的可用内存。如果可用�
 msgid "Below are the current block challenges. You may or may not have a proof of space for these challenges. These blocks do not currently contain a proof of time."
 msgstr "下面是当前区块的挑战。 你的图块或许包含了对这些挑战的空间证明。这些区块目前还未包含时间证明。"
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:16
+#: src/components/farm/card/TotalNetworkSpace.tsx:26
 msgid "Best estimate over last 24 hours"
 msgstr "最近24小时的最佳估值"
 
@@ -5054,11 +5062,11 @@ msgstr "预估每日产出"
 msgid "Estimated monthly XCH"
 msgstr "预估每月产出"
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:14
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:18
 msgid "Estimated Network Space"
 msgstr "全网空间（估算）"
 
-#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:15
+#: src/components/fullNode/card/FullNodeEstimatedNetworkSpace.tsx:19
 msgid "Estimated sum of all the plotted disk space of all farmers in the network"
 msgstr "网络中所有农民图块容量总和的估计值"
 
@@ -5228,7 +5236,7 @@ msgstr "耕种奖励"
 msgid "Farming Rewards History"
 msgstr "耕种奖励历史记录"
 
-#: src/components/farm/card/TotalSizeOfPlots.tsx:12
+#: src/components/farm/card/TotalSizeOfPlots.tsx:15
 msgid "Farming Space"
 msgstr "耕种空间"
 
@@ -9253,7 +9261,7 @@ msgstr "迭代总数"
 msgid "Total iterations since the start of the blockchain"
 msgstr "自区块开始以来的迭代数"
 
-#: src/components/farm/card/TotalNetworkSpace.tsx:13
+#: src/components/farm/card/TotalNetworkSpace.tsx:17
 msgid "Total Netspace"
 msgstr "全网空间"
 
