@@ -55,6 +55,9 @@ type BlockchainState = {
   nodeId: string;
   peak: Peak | null; // Until FullNode is initialized, `peak` is `None(null)`
   space: number;
+  // Missing when connected to a node that predates the PoS v1/v2 split
+  spaceV1?: number;
+  spaceV2?: number;
   averageBlockTime: number;
   subSlotIters: number;
   sync: Sync;
