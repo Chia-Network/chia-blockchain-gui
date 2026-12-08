@@ -101,6 +101,7 @@ const ALLOWED_COMMANDS_SET = new Set<keyof typeof Commands>([
   'chia_full_node.get_block',
   'chia_full_node.get_block_record',
   'chia_full_node.get_blockchain_state',
+  'chia_full_node.get_constants',
   'chia_full_node.get_fee_estimate',
 
   'chia_farmer.get_harvesters_summary',
