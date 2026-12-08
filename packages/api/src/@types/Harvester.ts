@@ -31,6 +31,18 @@ type HarvesterInfo = {
   // Missing when connected to a farmer that predates the PoS v1/v2 split
   totalEffectivePlotSizeV1?: number;
   totalEffectivePlotSizeV2?: number;
+  // v1 and v2 parts of plotCount, totalPlotSize, failedToOpenFilenames, noKeyFilenames and duplicates.
+  // A v2 plot group counts as its group size. Missing on farmers that predate the split.
+  plotCountV1?: number;
+  plotCountV2?: number;
+  totalPlotSizeV1?: number;
+  totalPlotSizeV2?: number;
+  failedToOpenFilenamesV1?: string[];
+  failedToOpenFilenamesV2?: string[];
+  noKeyFilenamesV1?: string[];
+  noKeyFilenamesV2?: string[];
+  duplicatesV1?: string[];
+  duplicatesV2?: string[];
   plots: Plot[];
   harvestingMode?: HarvestingMode;
 };
@@ -42,6 +54,12 @@ export type HarvesterSummary = Modify<
     failedToOpenFilenames: number;
     noKeyFilenames: number;
     plots: number;
+    duplicatesV1?: number;
+    duplicatesV2?: number;
+    failedToOpenFilenamesV1?: number;
+    failedToOpenFilenamesV2?: number;
+    noKeyFilenamesV1?: number;
+    noKeyFilenamesV2?: number;
   }
 >;
 

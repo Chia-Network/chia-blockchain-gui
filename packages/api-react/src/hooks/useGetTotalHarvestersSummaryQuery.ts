@@ -3,6 +3,33 @@ import { useMemo } from 'react';
 
 import { useGetHarvestersSummaryQuery } from '../services/farmer';
 
+type VersionSplit = { v1: BigNumber; v2: BigNumber };
+
+// Sums a v1/v2 pair over harvesters. undefined when a harvester predates the PoS v1/v2 split.
+function sumByVersion<T>(
+  harvesters: T[] | undefined,
+  getV1: (harvester: T) => number | undefined,
+  getV2: (harvester: T) => number | undefined,
+): VersionSplit | undefined {
+  if (!harvesters?.length) {
+    return undefined;
+  }
+
+  let v1 = new BigNumber(0);
+  let v2 = new BigNumber(0);
+  for (const harvester of harvesters) {
+    const harvesterV1 = getV1(harvester);
+    const harvesterV2 = getV2(harvester);
+    if (harvesterV1 === undefined || harvesterV2 === undefined) {
+      return undefined;
+    }
+    v1 = v1.plus(harvesterV1);
+    v2 = v2.plus(harvesterV2);
+  }
+
+  return { v1, v2 };
+}
+
 export default function useGetTotalHarvestersSummaryQuery() {
   const { data, isLoading, error } = useGetHarvestersSummaryQuery();
 
@@ -62,6 +89,31 @@ export default function useGetTotalHarvestersSummaryQuery() {
       plotFilesTotal,
       initialized,
       initializedHarvesters,
+      plotCountByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.plotCountV1,
+        (harvester) => harvester.plotCountV2,
+      ),
+      totalPlotSizeByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.totalPlotSizeV1,
+        (harvester) => harvester.totalPlotSizeV2,
+      ),
+      failedToOpenByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.failedToOpenFilenamesV1,
+        (harvester) => harvester.failedToOpenFilenamesV2,
+      ),
+      noKeyByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.noKeyFilenamesV1,
+        (harvester) => harvester.noKeyFilenamesV2,
+      ),
+      duplicatesByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.duplicatesV1,
+        (harvester) => harvester.duplicatesV2,
+      ),
     };
   }, [data]);
 
@@ -82,5 +134,10 @@ export default function useGetTotalHarvestersSummaryQuery() {
     totalEffectivePlotSizeV2: memoized.totalEffectivePlotSizeV2,
     plotFilesTotal: memoized.plotFilesTotal,
     initializedHarvesters: memoized.initializedHarvesters,
+    plotCountByVersion: memoized.plotCountByVersion,
+    totalPlotSizeByVersion: memoized.totalPlotSizeByVersion,
+    failedToOpenByVersion: memoized.failedToOpenByVersion,
+    noKeyByVersion: memoized.noKeyByVersion,
+    duplicatesByVersion: memoized.duplicatesByVersion,
   };
 }
