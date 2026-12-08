@@ -176,9 +176,7 @@ function PoolingHealth() {
           <Box />
           {PARTIAL_COLUMNS.map(({ key, title, tooltip }) => (
             <Tooltip key={key} title={tooltip}>
-              <Typography variant="body2" color={key === 'valid' ? 'textSecondary' : undefined}>
-                {title}
-              </Typography>
+              <Typography variant="body2">{title}</Typography>
             </Tooltip>
           ))}
           {POOL_VERSIONS.map(({ version, title }, index) => {
@@ -186,22 +184,29 @@ function PoolingHealth() {
 
             return (
               <React.Fragment key={version}>
-                <Typography variant="body2" color="textSecondary">
-                  {title}
-                </Typography>
-                {PARTIAL_COLUMNS.map(({ key }) => (
-                  <Box key={key}>
-                    {isLoading || partialsByVersion === undefined ? (
+                <Typography variant="body2">{title}</Typography>
+                {isLoading || partialsByVersion === undefined ? (
+                  PARTIAL_COLUMNS.map(({ key }) => (
+                    <Box key={key}>
                       <CircularProgress color="secondary" size={14} />
-                    ) : partials === null || partials === undefined ? (
-                      <StateIndicator state={State.SUCCESS} indicator reversed>
-                        <Trans>None</Trans>
-                      </StateIndicator>
-                    ) : (
-                      <PartialsCell partialKey={key} value={partials.values[key]} total={partials.total} />
-                    )}
-                  </Box>
-                ))}
+                    </Box>
+                  ))
+                ) : !partials ? (
+                  <Typography variant="body2" color="textSecondary" sx={{ gridColumn: 'span 5' }}>
+                    <Trans>No pools</Trans>
+                  </Typography>
+                ) : (
+                  PARTIAL_COLUMNS.map(({ key }) => (
+                    <Box key={key}>
+                      {partials.total === 0 ? (
+                        // A status icon would read as healthy, but there is nothing to judge yet
+                        <Typography color="textSecondary">0</Typography>
+                      ) : (
+                        <PartialsCell partialKey={key} value={partials.values[key]} total={partials.total} />
+                      )}
+                    </Box>
+                  ))
+                )}
               </React.Fragment>
             );
           })}
