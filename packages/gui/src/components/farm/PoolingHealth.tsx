@@ -1,3 +1,4 @@
+import type { PartialStats } from '@chia-network/api';
 import {
   useGetPoolStateQuery,
   useGetPartialStatsOffsetQuery,
@@ -6,7 +7,9 @@ import {
 import { Flex, getSemanticColors, StateIndicator, State, Tooltip, sectionTitleSx } from '@chia-network/core';
 import { Trans } from '@lingui/macro';
 import { Box, Paper, Typography, CircularProgress, Button, useTheme } from '@mui/material';
-import React from 'react';
+import React, { type ReactNode } from 'react';
+
+import getPartialsByVersion from '../../util/getPartialsByVersion';
 
 function getIndicatorStyle(successColor: string, warningColor: string, errorColor: string) {
   return {
@@ -48,6 +51,80 @@ function getIndicatorStyle(successColor: string, warningColor: string, errorColo
   };
 }
 
+type PartialKey = keyof PartialStats;
+
+const PARTIAL_COLUMNS: { key: PartialKey; title: ReactNode; tooltip: ReactNode }[] = [
+  {
+    key: 'valid',
+    title: <Trans>Valid Partials</Trans>,
+    tooltip: <Trans>Partials successfully sent and acknowledged by pools</Trans>,
+  },
+  {
+    key: 'stale',
+    title: <Trans>Stale Partials</Trans>,
+    tooltip: <Trans>Partials sent to pools but too late</Trans>,
+  },
+  {
+    key: 'insufficient',
+    title: <Trans>Insufficient partials</Trans>,
+    tooltip: <Trans>Partials not good enough for difficulties for corresponding pools</Trans>,
+  },
+  {
+    key: 'invalid',
+    title: <Trans>Failed partials</Trans>,
+    tooltip: <Trans>Partials sent to pools but received error responses</Trans>,
+  },
+  {
+    key: 'missing',
+    title: <Trans>Missing partials</Trans>,
+    tooltip: (
+      <Trans>
+        Partials found but not sent to pools. This usually happens when a partial is found before connections to pools
+        are established
+      </Trans>
+    ),
+  },
+];
+
+// PlotNFT pools are pooling v1, PlotNFT2 pools are pooling v2
+const POOL_VERSIONS = [
+  { version: 1, title: <Trans>Pooling v1</Trans> },
+  { version: 2, title: <Trans>Pooling v2</Trans> },
+];
+
+type PartialsCellProps = {
+  partialKey: PartialKey;
+  value: number;
+  total: number;
+};
+
+function PartialsCell(props: PartialsCellProps) {
+  const { partialKey, value, total } = props;
+  const rate = Math.floor((value / total) * 1000) / 10;
+
+  if (partialKey === 'valid' && value === total) {
+    return (
+      <StateIndicator state={State.SUCCESS} indicator reversed>
+        100% {value} / {total}
+      </StateIndicator>
+    );
+  }
+
+  if (partialKey !== 'valid' && value === 0) {
+    return (
+      <StateIndicator state={State.SUCCESS} indicator reversed>
+        None {value} / {total}
+      </StateIndicator>
+    );
+  }
+
+  return (
+    <StateIndicator state={State.WARNING} indicator reversed>
+      {rate}% {value} / {total}
+    </StateIndicator>
+  );
+}
+
 export default React.memo(PoolingHealth);
 function PoolingHealth() {
   const theme = useTheme();
@@ -60,216 +137,15 @@ function PoolingHealth() {
   const { data: partialStatsOffset, isLoading: isLoadingPartialStatsOffset } = useGetPartialStatsOffsetQuery();
   const [resetPartialStatsOffset] = useResetPartialStatsMutation();
 
-  const totalPartials = React.useMemo(() => {
+  // Partials since the last reset, per pool version. null when the version has no pools.
+  const partialsByVersion = React.useMemo(() => {
     if (!data) {
-      return 0;
+      return undefined;
     }
-    let value = 0;
-    for (let i = 0; i < data.length; i++) {
-      const d = data[i];
-      value +=
-        d.validPartialsSinceStart +
-        d.invalidPartialsSinceStart +
-        d.insufficientPartialsSinceStart +
-        d.missingPartialsSinceStart +
-        d.stalePartialsSinceStart;
-    }
-    if (!isLoadingPartialStatsOffset && partialStatsOffset) {
-      value -=
-        partialStatsOffset.valid +
-        partialStatsOffset.stale +
-        partialStatsOffset.invalid +
-        partialStatsOffset.insufficient +
-        partialStatsOffset.missing;
-    }
-    return value;
+
+    const offsets = isLoadingPartialStatsOffset ? undefined : partialStatsOffset?.byPool;
+    return POOL_VERSIONS.map(({ version }) => getPartialsByVersion(data, version, offsets));
   }, [data, isLoadingPartialStatsOffset, partialStatsOffset]);
-
-  const validPartials = React.useMemo(() => {
-    if (isLoading || !data) {
-      return <CircularProgress color="secondary" size={14} />;
-    }
-    if (!data || data.length === 0) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          <Trans>None</Trans>
-        </StateIndicator>
-      );
-    }
-
-    let value = 0;
-    for (let i = 0; i < data.length; i++) {
-      const d = data[i];
-      value += d.validPartialsSinceStart;
-    }
-
-    if (!isLoadingPartialStatsOffset && partialStatsOffset) {
-      value -= partialStatsOffset.valid;
-    }
-
-    const rate = Math.floor((value / totalPartials) * 1000) / 10;
-    if (value === totalPartials) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          100% {value} / {totalPartials}
-        </StateIndicator>
-      );
-    }
-
-    return (
-      <StateIndicator state={State.WARNING} indicator reversed>
-        {rate}% {value} / {totalPartials}
-      </StateIndicator>
-    );
-  }, [isLoading, data, totalPartials, isLoadingPartialStatsOffset, partialStatsOffset]);
-
-  const invalidPartials = React.useMemo(() => {
-    if (isLoading || !data) {
-      return <CircularProgress color="secondary" size={14} />;
-    }
-    if (!data || data.length === 0) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          <Trans>None</Trans>
-        </StateIndicator>
-      );
-    }
-
-    let value = 0;
-    for (let i = 0; i < data.length; i++) {
-      const d = data[i];
-      value += d.invalidPartialsSinceStart;
-    }
-    if (!isLoadingPartialStatsOffset && partialStatsOffset) {
-      value -= partialStatsOffset.invalid;
-    }
-
-    const rate = Math.floor((value / totalPartials) * 1000) / 10;
-    if (value === 0) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          None {value} / {totalPartials}
-        </StateIndicator>
-      );
-    }
-
-    return (
-      <StateIndicator state={State.WARNING} indicator reversed>
-        {rate}% {value} / {totalPartials}
-      </StateIndicator>
-    );
-  }, [isLoading, data, totalPartials, isLoadingPartialStatsOffset, partialStatsOffset]);
-
-  const insufficientPartials = React.useMemo(() => {
-    if (isLoading || !data) {
-      return <CircularProgress color="secondary" size={14} />;
-    }
-    if (!data || data.length === 0) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          <Trans>None</Trans>
-        </StateIndicator>
-      );
-    }
-
-    let value = 0;
-    for (let i = 0; i < data.length; i++) {
-      const d = data[i];
-      value += d.insufficientPartialsSinceStart;
-    }
-    if (!isLoadingPartialStatsOffset && partialStatsOffset) {
-      value -= partialStatsOffset.insufficient;
-    }
-
-    const rate = Math.floor((value / totalPartials) * 1000) / 10;
-    if (value === 0) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          None {value} / {totalPartials}
-        </StateIndicator>
-      );
-    }
-
-    return (
-      <StateIndicator state={State.WARNING} indicator reversed>
-        {rate}% {value} / {totalPartials}
-      </StateIndicator>
-    );
-  }, [isLoading, data, totalPartials, isLoadingPartialStatsOffset, partialStatsOffset]);
-
-  const missingPartials = React.useMemo(() => {
-    if (isLoading || !data) {
-      return <CircularProgress color="secondary" size={14} />;
-    }
-    if (!data || data.length === 0) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          <Trans>None</Trans>
-        </StateIndicator>
-      );
-    }
-
-    let value = 0;
-    for (let i = 0; i < data.length; i++) {
-      const d = data[i];
-      value += d.missingPartialsSinceStart;
-    }
-    if (!isLoadingPartialStatsOffset && partialStatsOffset) {
-      value -= partialStatsOffset.missing;
-    }
-
-    const rate = Math.floor((value / totalPartials) * 1000) / 10;
-    if (value === 0) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          None {value} / {totalPartials}
-        </StateIndicator>
-      );
-    }
-
-    return (
-      <StateIndicator state={State.WARNING} indicator reversed>
-        {rate}% {value} / {totalPartials}
-      </StateIndicator>
-    );
-  }, [isLoading, data, totalPartials, isLoadingPartialStatsOffset, partialStatsOffset]);
-
-  const stalePartials = React.useMemo(() => {
-    if (isLoading || !data) {
-      return <CircularProgress color="secondary" size={14} />;
-    }
-    if (!data || data.length === 0) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          <Trans>None</Trans>
-        </StateIndicator>
-      );
-    }
-
-    let value = 0;
-    for (let i = 0; i < data.length; i++) {
-      const d = data[i];
-      value += d.stalePartialsSinceStart;
-    }
-    if (!isLoadingPartialStatsOffset && partialStatsOffset) {
-      value -= partialStatsOffset.stale;
-    }
-
-    const rate = Math.floor((value / totalPartials) * 1000) / 10;
-    if (value === 0) {
-      return (
-        <StateIndicator state={State.SUCCESS} indicator reversed>
-          None {value} / {totalPartials}
-        </StateIndicator>
-      );
-    }
-
-    return (
-      <StateIndicator state={State.WARNING} indicator reversed>
-        {rate}% {value} / {totalPartials}
-      </StateIndicator>
-    );
-  }, [isLoading, data, totalPartials, isLoadingPartialStatsOffset, partialStatsOffset]);
 
   const onClickResetButton = React.useCallback(() => {
     resetPartialStatsOffset();
@@ -287,55 +163,49 @@ function PoolingHealth() {
           </Typography>
           <Button onClick={onClickResetButton}>Reset</Button>
         </Flex>
-        <Flex justifyContent="space-between" sx={indicatorStyle}>
-          <Tooltip title={<Trans>Partials successfully sent and acknowledged by pools</Trans>}>
-            <Box>
-              <Typography variant="body2" color="textSecondary">
-                <Trans>Valid Partials</Trans>
+        <Box
+          sx={{
+            ...indicatorStyle,
+            display: 'grid',
+            gridTemplateColumns: 'auto repeat(5, 1fr)',
+            columnGap: 2,
+            rowGap: 1,
+            alignItems: 'center',
+          }}
+        >
+          <Box />
+          {PARTIAL_COLUMNS.map(({ key, title, tooltip }) => (
+            <Tooltip key={key} title={tooltip}>
+              <Typography variant="body2" color={key === 'valid' ? 'textSecondary' : undefined}>
+                {title}
               </Typography>
-              {validPartials}
-            </Box>
-          </Tooltip>
-          <Tooltip title={<Trans>Partials sent to pools but too late</Trans>}>
-            <Box>
-              <Typography variant="body2">
-                <Trans>Stale Partials</Trans>
-              </Typography>
-              {stalePartials}
-            </Box>
-          </Tooltip>
-          <Tooltip title={<Trans>Partials not good enough for difficulties for corresponding pools</Trans>}>
-            <Box>
-              <Typography variant="body2">
-                <Trans>Insufficient partials</Trans>
-              </Typography>
-              {insufficientPartials}
-            </Box>
-          </Tooltip>
-          <Tooltip title={<Trans>Partials sent to pools but received error responses</Trans>}>
-            <Box>
-              <Typography variant="body2">
-                <Trans>Failed partials</Trans>
-              </Typography>
-              {invalidPartials}
-            </Box>
-          </Tooltip>
-          <Tooltip
-            title={
-              <Trans>
-                Partials found but not sent to pools. This usually happens when a partial is found before connections to
-                pools are established
-              </Trans>
-            }
-          >
-            <Box>
-              <Typography variant="body2">
-                <Trans>Missing partials</Trans>
-              </Typography>
-              {missingPartials}
-            </Box>
-          </Tooltip>
-        </Flex>
+            </Tooltip>
+          ))}
+          {POOL_VERSIONS.map(({ version, title }, index) => {
+            const partials = partialsByVersion?.[index];
+
+            return (
+              <React.Fragment key={version}>
+                <Typography variant="body2" color="textSecondary">
+                  {title}
+                </Typography>
+                {PARTIAL_COLUMNS.map(({ key }) => (
+                  <Box key={key}>
+                    {isLoading || partialsByVersion === undefined ? (
+                      <CircularProgress color="secondary" size={14} />
+                    ) : partials === null || partials === undefined ? (
+                      <StateIndicator state={State.SUCCESS} indicator reversed>
+                        <Trans>None</Trans>
+                      </StateIndicator>
+                    ) : (
+                      <PartialsCell partialKey={key} value={partials.values[key]} total={partials.total} />
+                    )}
+                  </Box>
+                ))}
+              </React.Fragment>
+            );
+          })}
+        </Box>
       </Paper>
     </Box>
   );

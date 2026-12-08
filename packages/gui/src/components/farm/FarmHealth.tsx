@@ -405,10 +405,9 @@ function FarmHealth() {
     for (let i = 0; i < poolStateData.length; i++) {
       const d = poolStateData[i];
       stalePartialsSinceStart += d.stalePartialsSinceStart;
-    }
-
-    if (!isLoadingPartialStatsOffset && partialStatsOffset) {
-      stalePartialsSinceStart -= partialStatsOffset.stale;
+      if (!isLoadingPartialStatsOffset && partialStatsOffset) {
+        stalePartialsSinceStart -= partialStatsOffset.byPool[d.p2SingletonPuzzleHash]?.stale ?? 0;
+      }
     }
 
     if (stalePartialsSinceStart === 0) {
