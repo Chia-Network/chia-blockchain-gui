@@ -92,6 +92,11 @@ const POOL_VERSIONS = [
   { version: 2, title: <Trans>Pooling v2</Trans> },
 ];
 
+// Grid track of a partial column: track 1 holds the row labels, flexible gap tracks sit between the columns
+function getGridColumn(columnIndex: number) {
+  return 2 + columnIndex * 2;
+}
+
 type PartialsCellProps = {
   partialKey: PartialKey;
   value: number;
@@ -167,37 +172,44 @@ function PoolingHealth() {
           sx={{
             ...indicatorStyle,
             display: 'grid',
-            gridTemplateColumns: 'auto repeat(5, 1fr)',
+            // Row labels, then the partial columns with flexible gaps between them, so the columns spread
+            // to both edges like the former single row while the labels stay next to their values.
+            // On narrow screens the gaps shrink first, then the auto columns wrap their titles.
+            gridTemplateColumns: `max-content auto${' 1fr auto'.repeat(PARTIAL_COLUMNS.length - 1)}`,
             columnGap: 2,
             rowGap: 1,
             alignItems: 'center',
           }}
         >
-          <Box />
-          {PARTIAL_COLUMNS.map(({ key, title, tooltip }) => (
+          {PARTIAL_COLUMNS.map(({ key, title, tooltip }, columnIndex) => (
             <Tooltip key={key} title={tooltip}>
-              <Typography variant="body2">{title}</Typography>
+              <Typography variant="body2" sx={{ gridRow: 1, gridColumn: getGridColumn(columnIndex) }}>
+                {title}
+              </Typography>
             </Tooltip>
           ))}
           {POOL_VERSIONS.map(({ version, title }, index) => {
             const partials = partialsByVersion?.[index];
+            const gridRow = index + 2;
 
             return (
               <React.Fragment key={version}>
-                <Typography variant="body2">{title}</Typography>
+                <Typography variant="body2" sx={{ gridRow, gridColumn: 1 }}>
+                  {title}
+                </Typography>
                 {isLoading || partialsByVersion === undefined ? (
-                  PARTIAL_COLUMNS.map(({ key }) => (
-                    <Box key={key}>
+                  PARTIAL_COLUMNS.map(({ key }, columnIndex) => (
+                    <Box key={key} sx={{ gridRow, gridColumn: getGridColumn(columnIndex) }}>
                       <CircularProgress color="secondary" size={14} />
                     </Box>
                   ))
                 ) : !partials ? (
-                  <Typography variant="body2" color="textSecondary" sx={{ gridColumn: 'span 5' }}>
+                  <Typography variant="body2" color="textSecondary" sx={{ gridRow, gridColumn: '2 / -1' }}>
                     <Trans>No pools</Trans>
                   </Typography>
                 ) : (
-                  PARTIAL_COLUMNS.map(({ key }) => (
-                    <Box key={key}>
+                  PARTIAL_COLUMNS.map(({ key }, columnIndex) => (
+                    <Box key={key} sx={{ gridRow, gridColumn: getGridColumn(columnIndex), whiteSpace: 'nowrap' }}>
                       {partials.total === 0 ? (
                         // A status icon would read as healthy, but there is nothing to judge yet
                         <Typography color="textSecondary">0</Typography>
