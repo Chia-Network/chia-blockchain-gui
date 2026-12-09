@@ -2,6 +2,7 @@ export type { default as AutoClaim } from './AutoClaim';
 export type { default as Block } from './Block';
 export type { default as BlockchainConnection } from './BlockchainConnection';
 export type { default as BlockchainState } from './BlockchainState';
+export type { default as ConsensusConstants } from './ConsensusConstants';
 export type { default as BlockHeader } from './BlockHeader';
 export type { default as BlockRecord } from './BlockRecord';
 export type { default as CalculateRoyaltiesRequest } from './CalculateRoyaltiesRequest';
