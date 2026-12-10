@@ -25,7 +25,20 @@ const cols = [
       return (
         <Flex alignItems="center" gap={1}>
           <Box>
-            {`K-${size ?? '?'}, `}
+            {size === null ? (
+              <Tooltip
+                title={
+                  <Trans>
+                    This farmer version does not report the k-size of v2 plots. Update the farmer to see it.
+                  </Trans>
+                }
+              >
+                <span>K-?</span>
+              </Tooltip>
+            ) : (
+              `K-${size}`
+            )}
+            {', '}
             <FormatBytes value={fileSize} precision={3} />
           </Box>
           {hasDuplicates && (
