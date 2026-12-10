@@ -2,6 +2,7 @@ import BigNumber from 'bignumber.js';
 import { useMemo } from 'react';
 
 import { useGetHarvestersSummaryQuery } from '../services/farmer';
+import sumByVersion from '../utils/sumByVersion';
 
 export default function useGetTotalHarvestersSummaryQuery() {
   const { data, isLoading, error } = useGetHarvestersSummaryQuery();
@@ -62,6 +63,31 @@ export default function useGetTotalHarvestersSummaryQuery() {
       plotFilesTotal,
       initialized,
       initializedHarvesters,
+      plotCountByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.plotCountV1,
+        (harvester) => harvester.plotCountV2,
+      ),
+      totalPlotSizeByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.totalPlotSizeV1,
+        (harvester) => harvester.totalPlotSizeV2,
+      ),
+      failedToOpenFilenamesByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.failedToOpenFilenamesV1,
+        (harvester) => harvester.failedToOpenFilenamesV2,
+      ),
+      noKeyFilenamesByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.noKeyFilenamesV1,
+        (harvester) => harvester.noKeyFilenamesV2,
+      ),
+      duplicatesByVersion: sumByVersion(
+        data,
+        (harvester) => harvester.duplicatesV1,
+        (harvester) => harvester.duplicatesV2,
+      ),
     };
   }, [data]);
 
@@ -82,5 +108,10 @@ export default function useGetTotalHarvestersSummaryQuery() {
     totalEffectivePlotSizeV2: memoized.totalEffectivePlotSizeV2,
     plotFilesTotal: memoized.plotFilesTotal,
     initializedHarvesters: memoized.initializedHarvesters,
+    plotCountByVersion: memoized.plotCountByVersion,
+    totalPlotSizeByVersion: memoized.totalPlotSizeByVersion,
+    failedToOpenFilenamesByVersion: memoized.failedToOpenFilenamesByVersion,
+    noKeyFilenamesByVersion: memoized.noKeyFilenamesByVersion,
+    duplicatesByVersion: memoized.duplicatesByVersion,
   };
 }
