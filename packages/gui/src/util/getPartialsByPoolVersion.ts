@@ -1,6 +1,6 @@
 import type { PartialStats, PoolState } from '@chia-network/api';
 
-export type VersionPartials = {
+export type PoolVersionPartials = {
   values: PartialStats;
   total: number;
 };
@@ -8,11 +8,11 @@ export type VersionPartials = {
 // Partials since the last reset of the pools with the given pool protocol version
 // (1 for PlotNFT, 2 for PlotNFT2). null when the version has no pools.
 // Offsets are keyed by p2SingletonPuzzleHash. A pool without an offset was added after the reset.
-export default function getPartialsByVersion(
+export default function getPartialsByPoolVersion(
   pools: PoolState[],
   version: number,
   offsets: Record<string, PartialStats> = {},
-): VersionPartials | null {
+): PoolVersionPartials | null {
   const versionPools = pools.filter((pool) => (pool.poolConfig.version ?? 1) === version);
   if (versionPools.length === 0) {
     return null;

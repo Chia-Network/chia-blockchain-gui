@@ -1,6 +1,6 @@
 import type { PoolState } from '@chia-network/api';
 
-import getPartialsByVersion from './getPartialsByVersion';
+import getPartialsByPoolVersion from './getPartialsByPoolVersion';
 
 function pool(
   p2SingletonPuzzleHash: string,
@@ -42,16 +42,16 @@ function pool(
   };
 }
 
-describe('getPartialsByVersion', () => {
+describe('getPartialsByPoolVersion', () => {
   const v1Pool = pool('aa', 1, { valid: 10, stale: 1, invalid: 2, insufficient: 3, missing: 4 });
   const v2Pool = pool('bb', 2, { valid: 20, stale: 2, invalid: 0, insufficient: 1, missing: 0 });
 
   it('sums only the pools of the requested version', () => {
-    expect(getPartialsByVersion([v1Pool, v2Pool], 1)).toEqual({
+    expect(getPartialsByPoolVersion([v1Pool, v2Pool], 1)).toEqual({
       values: { valid: 10, stale: 1, invalid: 2, insufficient: 3, missing: 4 },
       total: 20,
     });
-    expect(getPartialsByVersion([v1Pool, v2Pool], 2)).toEqual({
+    expect(getPartialsByPoolVersion([v1Pool, v2Pool], 2)).toEqual({
       values: { valid: 20, stale: 2, invalid: 0, insufficient: 1, missing: 0 },
       total: 23,
     });
@@ -60,13 +60,13 @@ describe('getPartialsByVersion', () => {
   it('treats pools without a version as v1', () => {
     const legacyPool = pool('cc', undefined, { valid: 5, stale: 0, invalid: 0, insufficient: 0, missing: 0 });
 
-    expect(getPartialsByVersion([v1Pool, legacyPool], 1)?.values.valid).toBe(15);
-    expect(getPartialsByVersion([legacyPool], 2)).toBeNull();
+    expect(getPartialsByPoolVersion([v1Pool, legacyPool], 1)?.values.valid).toBe(15);
+    expect(getPartialsByPoolVersion([legacyPool], 2)).toBeNull();
   });
 
   it('returns null when the version has no pools', () => {
-    expect(getPartialsByVersion([v1Pool], 2)).toBeNull();
-    expect(getPartialsByVersion([], 1)).toBeNull();
+    expect(getPartialsByPoolVersion([v1Pool], 2)).toBeNull();
+    expect(getPartialsByPoolVersion([], 1)).toBeNull();
   });
 
   it('subtracts the offset of each pool', () => {
@@ -75,18 +75,18 @@ describe('getPartialsByVersion', () => {
       bb: { valid: 20, stale: 2, invalid: 0, insufficient: 1, missing: 0 },
     };
 
-    expect(getPartialsByVersion([v1Pool, v2Pool], 1, offsets)).toEqual({
+    expect(getPartialsByPoolVersion([v1Pool, v2Pool], 1, offsets)).toEqual({
       values: { valid: 6, stale: 0, invalid: 2, insufficient: 2, missing: 2 },
       total: 12,
     });
-    expect(getPartialsByVersion([v1Pool, v2Pool], 2, offsets)?.total).toBe(0);
+    expect(getPartialsByPoolVersion([v1Pool, v2Pool], 2, offsets)?.total).toBe(0);
   });
 
   it('counts a pool added after the reset from zero', () => {
     const offsets = { aa: { valid: 10, stale: 1, invalid: 2, insufficient: 3, missing: 4 } };
     const newPool = pool('dd', 1, { valid: 3, stale: 0, invalid: 0, insufficient: 0, missing: 0 });
 
-    expect(getPartialsByVersion([v1Pool, newPool], 1, offsets)).toEqual({
+    expect(getPartialsByPoolVersion([v1Pool, newPool], 1, offsets)).toEqual({
       values: { valid: 3, stale: 0, invalid: 0, insufficient: 0, missing: 0 },
       total: 3,
     });
@@ -95,6 +95,6 @@ describe('getPartialsByVersion', () => {
   it('ignores the offset of a pool removed after the reset', () => {
     const offsets = { removed: { valid: 50, stale: 5, invalid: 5, insufficient: 5, missing: 5 } };
 
-    expect(getPartialsByVersion([v1Pool], 1, offsets)?.total).toBe(20);
+    expect(getPartialsByPoolVersion([v1Pool], 1, offsets)?.total).toBe(20);
   });
 });
