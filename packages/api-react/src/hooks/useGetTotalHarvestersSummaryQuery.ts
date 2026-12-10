@@ -73,12 +73,12 @@ export default function useGetTotalHarvestersSummaryQuery() {
         (harvester) => harvester.totalPlotSizeV1,
         (harvester) => harvester.totalPlotSizeV2,
       ),
-      failedToOpenByVersion: sumByVersion(
+      failedToOpenFilenamesByVersion: sumByVersion(
         data,
         (harvester) => harvester.failedToOpenFilenamesV1,
         (harvester) => harvester.failedToOpenFilenamesV2,
       ),
-      noKeyByVersion: sumByVersion(
+      noKeyFilenamesByVersion: sumByVersion(
         data,
         (harvester) => harvester.noKeyFilenamesV1,
         (harvester) => harvester.noKeyFilenamesV2,
@@ -110,8 +110,8 @@ export default function useGetTotalHarvestersSummaryQuery() {
     initializedHarvesters: memoized.initializedHarvesters,
     plotCountByVersion: memoized.plotCountByVersion,
     totalPlotSizeByVersion: memoized.totalPlotSizeByVersion,
-    failedToOpenByVersion: memoized.failedToOpenByVersion,
-    noKeyByVersion: memoized.noKeyByVersion,
+    failedToOpenFilenamesByVersion: memoized.failedToOpenFilenamesByVersion,
+    noKeyFilenamesByVersion: memoized.noKeyFilenamesByVersion,
     duplicatesByVersion: memoized.duplicatesByVersion,
   };
 }
