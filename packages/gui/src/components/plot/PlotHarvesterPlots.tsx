@@ -25,7 +25,7 @@ const cols = [
       return (
         <Flex alignItems="center" gap={1}>
           <Box>
-            {`K-${size}, `}
+            {`K-${size ?? '?'}, `}
             <FormatBytes value={fileSize} precision={3} />
           </Box>
           {hasDuplicates && (
