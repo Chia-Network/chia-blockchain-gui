@@ -9,7 +9,7 @@ import { Trans } from '@lingui/macro';
 import { Box, Paper, Typography, CircularProgress, Button, useTheme } from '@mui/material';
 import React, { type ReactNode } from 'react';
 
-import getPartialsByVersion from '../../util/getPartialsByVersion';
+import getPartialsByPoolVersion from '../../util/getPartialsByPoolVersion';
 
 function getIndicatorStyle(successColor: string, warningColor: string, errorColor: string) {
   return {
@@ -143,13 +143,13 @@ function PoolingHealth() {
   const [resetPartialStatsOffset] = useResetPartialStatsMutation();
 
   // Partials since the last reset, per pool version. null when the version has no pools.
-  const partialsByVersion = React.useMemo(() => {
+  const partialsByPoolVersion = React.useMemo(() => {
     if (!data) {
       return undefined;
     }
 
     const offsets = isLoadingPartialStatsOffset ? undefined : partialStatsOffset?.byPool;
-    return POOL_VERSIONS.map(({ version }) => getPartialsByVersion(data, version, offsets));
+    return POOL_VERSIONS.map(({ version }) => getPartialsByPoolVersion(data, version, offsets));
   }, [data, isLoadingPartialStatsOffset, partialStatsOffset]);
 
   const onClickResetButton = React.useCallback(() => {
@@ -189,7 +189,7 @@ function PoolingHealth() {
             </Tooltip>
           ))}
           {POOL_VERSIONS.map(({ version, title }, index) => {
-            const partials = partialsByVersion?.[index];
+            const partials = partialsByPoolVersion?.[index];
             const gridRow = index + 2;
 
             return (
@@ -197,7 +197,7 @@ function PoolingHealth() {
                 <Typography variant="body2" sx={{ gridRow, gridColumn: 1 }}>
                   {title}
                 </Typography>
-                {isLoading || partialsByVersion === undefined ? (
+                {isLoading || partialsByPoolVersion === undefined ? (
                   PARTIAL_COLUMNS.map(({ key }, columnIndex) => (
                     <Box key={key} sx={{ gridRow, gridColumn: getGridColumn(columnIndex) }}>
                       <CircularProgress color="secondary" size={14} />
