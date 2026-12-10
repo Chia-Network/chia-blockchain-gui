@@ -168,7 +168,7 @@ function HarvesterPlotDetails(props: HarvesterPlotDetailsProps) {
               <Tooltip
                 title={
                   <Trans>
-                    This farmer version does not report the k-size of v2 plots. Update the farmer to see it.
+                    This farmer version does not report the k-size of PoS v2 plots. Update the farmer to see it.
                   </Trans>
                 }
               >
