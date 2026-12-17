@@ -80,7 +80,7 @@
     "react-router-dom": "7.18.8",
     "rollup": "4.62.4",
     "rollup-plugin-node-externals": "7.1.2",
-    "styled-components": "6.0.7",
+    "styled-components": "6.7.0",
     "typescript": "5.7.3"
   },
   "peerDependencies": {
