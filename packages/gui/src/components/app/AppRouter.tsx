@@ -44,7 +44,7 @@ export default function AppRouter() {
               <Route path="dashboard/offers/*" element={<CreateOffer />} />
               <Route path="dashboard/nfts/*" element={<NFTs />} />
               <Route path="dashboard/vc/*" element={<VCs />} />
-              <Route path="dashboard/*" element={<Navigate to="wallets" />} />
+              <Route path="dashboard/*" element={<Navigate to="/dashboard/wallets" />} />
               <Route path="dashboard/settings/*" element={<Settings />} />
               <Route path="dashboard/addressbook/*" element={<AddressBook />} />
               <Route path="dashboard/chiatools/*" element={<ChiaToolsPage />} />

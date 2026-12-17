@@ -78,12 +78,15 @@
     "js-yaml": "4.3.2",
     "esbuild": "0.25.5",
     "tmp": "0.2.7",
-    "tar": "7.5.22",
+    "sockjs": {
+      "websocket-driver": "0.8.3"
+    },
+    "tar": "8.1.9",
     "brace-expansion@5": "5.0.12",
     "uuid": "14.0.0",
     "yaml": "2.8.3",
     "js-cookie": "3.0.8",
-    "ws": "8.21.0",
+    "ws": "8.23.3",
     "pacote": "21.5.1",
     "smol-toml": "1.9.1"
   },
