@@ -14,7 +14,7 @@ export default function Wallets() {
       </Route>
       <Route element={<LayoutDashboardSub sidebar={<WalletsSidebar />} outlet />}>
         <Route path=":walletId" element={<Wallet />} />
-        <Route path="*" element={<Navigate to="1" />} />
+        <Route path="*" element={<Navigate to="/dashboard/wallets/1" />} />
       </Route>
     </Routes>
   );
