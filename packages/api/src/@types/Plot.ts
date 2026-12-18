@@ -5,7 +5,8 @@ type Plot = {
   plotPublicKey: string;
   poolContractPuzzleHash: null | string;
   poolPublicKey: string;
-  size: number;
+  // k-size. null for v2 plot groups from farmers that predate protocol 0.0.40.
+  size: number | null;
   timeModified: number;
   compressionLevel?: number;
 };
