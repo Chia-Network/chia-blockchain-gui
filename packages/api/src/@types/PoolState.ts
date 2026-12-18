@@ -19,6 +19,8 @@ type PoolState = {
     payoutInstructions: string;
     poolUrl: string;
     targetPuzzleHash: string;
+    // Pool protocol version: 1 for PlotNFT, 2 for PlotNFT2. Missing on farmers that predate PlotNFT2.
+    version?: number;
   };
   poolErrors24H: Array<
     [
