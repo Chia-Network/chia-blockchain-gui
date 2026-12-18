@@ -1,4 +1,8 @@
-import { useGetBlockchainStateQuery, useGetTotalHarvestersSummaryQuery } from '@chia-network/api-react';
+import {
+  useGetBlockchainStateQuery,
+  useGetConsensusConstantsQuery,
+  useGetTotalHarvestersSummaryQuery,
+} from '@chia-network/api-react';
 import {
   State,
   CardSimple,
@@ -15,8 +19,10 @@ import React, { useMemo } from 'react';
 
 import FullNodeState from '../../../constants/FullNodeState';
 import useFullNodeState from '../../../hooks/useFullNodeState';
+import getFarmingShares from '../../../util/getFarmingShares';
 
 import FarmCardNotAvailable from './FarmCardNotAvailable';
+import FarmingRewardLines from './FarmingRewardLines';
 
 const MOJO_PER_CHIA = 1_000_000_000_000;
 const BLOCKS_PER_YEAR = 1_681_920; // 32 * 6 * 24 * 365
@@ -47,13 +53,17 @@ function FarmingRewardsCards() {
   const { data, isLoading: isLoadingBlockchainState, error: errorBlockchainState } = useGetBlockchainStateQuery();
   const {
     totalEffectivePlotSize,
+    totalEffectivePlotSizeV1,
+    totalEffectivePlotSizeV2,
     isLoading: isLoadingTotalHarvesterSummary,
     error: errorLoadingPlots,
   } = useGetTotalHarvestersSummaryQuery();
+  // Nodes without `get_constants` fail here and keep the combined-only estimates
+  const { data: constants, isLoading: isLoadingConstants } = useGetConsensusConstantsQuery();
   const currencyCode = useCurrencyCode();
   const [locale] = useLocale();
 
-  const isLoading = isLoadingBlockchainState || isLoadingTotalHarvesterSummary;
+  const isLoading = isLoadingBlockchainState || isLoadingTotalHarvesterSummary || isLoadingConstants;
   const error = errorBlockchainState || errorLoadingPlots;
 
   const totalNetworkSpace = useMemo(() => new BigNumber(data?.space ?? 0), [data]);
@@ -66,13 +76,71 @@ function FarmingRewardsCards() {
     return totalEffectivePlotSize.div(totalNetworkSpace);
   }, [isLoading, totalEffectivePlotSize, totalNetworkSpace]);
 
+  // null when the node or farmer predates the PoS v1/v2 split
+  const shares = useMemo(() => {
+    if (
+      !constants ||
+      !data?.peak ||
+      data.peak.prevTransactionBlockHeight === null ||
+      data.spaceV1 === undefined ||
+      data.spaceV2 === undefined ||
+      totalEffectivePlotSizeV1 === undefined ||
+      totalEffectivePlotSizeV2 === undefined
+    ) {
+      return null;
+    }
+
+    return getFarmingShares({
+      constants,
+      prevTransactionBlockHeight: data.peak.prevTransactionBlockHeight,
+      spaceV1: data.spaceV1,
+      spaceV2: data.spaceV2,
+      plotSizeV1: totalEffectivePlotSizeV1,
+      plotSizeV2: totalEffectivePlotSizeV2,
+    });
+  }, [constants, data, totalEffectivePlotSizeV1, totalEffectivePlotSizeV2]);
+
+  const combinedShare = shares?.combined ?? proportion;
+
+  const blockReward = data?.peak ? getBlockRewardByHeight(data.peak.height) : 0;
+
+  const formatTimeToWin = React.useCallback(
+    (share: BigNumber) => {
+      if (share.isZero() || !data) {
+        return <Trans>Never</Trans>;
+      }
+
+      return moment.duration({ seconds: new BigNumber(data.averageBlockTime).div(share).toNumber() }).humanize();
+    },
+    [data],
+  );
+
+  const getMojos = React.useCallback(
+    (share: BigNumber | null, seconds: number) =>
+      data && share?.gt(0)
+        ? share.multipliedBy(seconds).div(data.averageBlockTime).multipliedBy(blockReward).dp(0)
+        : new BigNumber(0),
+    [data, blockReward],
+  );
+
+  const formatMojos = React.useCallback(
+    (mojos: BigNumber) => (
+      <>
+        {mojoToChiaLocaleString(mojos, locale)}
+        &nbsp;
+        {currencyCode}
+      </>
+    ),
+    [locale, currencyCode],
+  );
+
   const expectedTimeToWinSeconds = React.useMemo(() => {
     if (fullNodeState !== FullNodeState.SYNCED || !data) {
       return null;
     }
 
-    return !proportion.isZero() ? new BigNumber(data.averageBlockTime).div(proportion) : new BigNumber(0);
-  }, [proportion, data, fullNodeState]);
+    return !combinedShare.isZero() ? new BigNumber(data.averageBlockTime).div(combinedShare) : new BigNumber(0);
+  }, [combinedShare, data, fullNodeState]);
 
   const expectedTimeToWinCard = React.useMemo(() => {
     if (fullNodeState !== FullNodeState.SYNCED || !expectedTimeToWinSeconds) {
@@ -91,10 +159,21 @@ function FarmingRewardsCards() {
     return (
       <CardSimple
         title={<Trans>Estimated Time to Win</Trans>}
-        value={`${expectedTimeToWinHumanized}`}
+        value={
+          shares ? (
+            <FarmingRewardLines
+              shares={shares}
+              format={formatTimeToWin}
+              totalLabel={<Trans>Combined:</Trans>}
+              total={formatTimeToWin(shares.combined)}
+            />
+          ) : (
+            `${expectedTimeToWinHumanized}`
+          )
+        }
         tooltip={
           <Trans>
-            You have {proportion.multipliedBy(100).toNumber().toFixed(4)}% of the space on the network, so farming a
+            You have {combinedShare.multipliedBy(100).toNumber().toFixed(4)}% of the space on the network, so farming a
             block will take {expectedTimeToWinHumanized} in expectation. Actual results may take 3 to 4 times longer
             than this estimate.
           </Trans>
@@ -103,7 +182,7 @@ function FarmingRewardsCards() {
         error={error}
       />
     );
-  }, [proportion, expectedTimeToWinSeconds, fullNodeState, isLoading, error]);
+  }, [shares, combinedShare, expectedTimeToWinSeconds, fullNodeState, isLoading, error, formatTimeToWin]);
 
   const estimatedDailyXCHCard = React.useMemo(() => {
     if (fullNodeState !== FullNodeState.SYNCED || !expectedTimeToWinSeconds || !data) {
@@ -121,17 +200,37 @@ function FarmingRewardsCards() {
       <CardSimple
         title={<Trans>Estimated daily XCH</Trans>}
         value={
-          <>
-            {mojoToChiaLocaleString(estimatedDailyXCH, locale)}
-            &nbsp;
-            {currencyCode}
-          </>
+          shares ? (
+            <FarmingRewardLines
+              shares={shares}
+              format={(share) => formatMojos(getMojos(share, 86_400))}
+              totalLabel={<Trans>Total:</Trans>}
+              total={formatMojos(getMojos(shares.v1, 86_400).plus(getMojos(shares.v2, 86_400)))}
+            />
+          ) : (
+            <>
+              {mojoToChiaLocaleString(estimatedDailyXCH, locale)}
+              &nbsp;
+              {currencyCode}
+            </>
+          )
         }
         loading={isLoading}
         error={error}
       />
     );
-  }, [data, expectedTimeToWinSeconds, fullNodeState, isLoading, error, currencyCode, locale]);
+  }, [
+    data,
+    shares,
+    expectedTimeToWinSeconds,
+    fullNodeState,
+    isLoading,
+    error,
+    currencyCode,
+    locale,
+    getMojos,
+    formatMojos,
+  ]);
 
   const estimatedMonthlyXCHCard = React.useMemo(() => {
     if (fullNodeState !== FullNodeState.SYNCED || !expectedTimeToWinSeconds || !data) {
@@ -149,17 +248,37 @@ function FarmingRewardsCards() {
       <CardSimple
         title={<Trans>Estimated monthly XCH</Trans>}
         value={
-          <>
-            {mojoToChiaLocaleString(estimatedMonthlyXCH, locale)}
-            &nbsp;
-            {currencyCode}
-          </>
+          shares ? (
+            <FarmingRewardLines
+              shares={shares}
+              format={(share) => formatMojos(getMojos(share, 86_400 * 31))}
+              totalLabel={<Trans>Total:</Trans>}
+              total={formatMojos(getMojos(shares.v1, 86_400 * 31).plus(getMojos(shares.v2, 86_400 * 31)))}
+            />
+          ) : (
+            <>
+              {mojoToChiaLocaleString(estimatedMonthlyXCH, locale)}
+              &nbsp;
+              {currencyCode}
+            </>
+          )
         }
         loading={isLoading}
         error={error}
       />
     );
-  }, [data, expectedTimeToWinSeconds, fullNodeState, isLoading, error, currencyCode, locale]);
+  }, [
+    data,
+    shares,
+    expectedTimeToWinSeconds,
+    fullNodeState,
+    isLoading,
+    error,
+    currencyCode,
+    locale,
+    getMojos,
+    formatMojos,
+  ]);
 
   return (
     <Box>
