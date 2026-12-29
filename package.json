@@ -9,7 +9,7 @@
     "packages/gui"
   ],
   "scripts": {
-    "clean": "node -e \"const fs = require('fs'); fs.globSync('packages/*/node_modules').forEach((dir) => fs.rmSync(dir, { recursive: true, force: true }));\"",
+    "clean": "node -e \"const fs = require('fs'); fs.readdirSync('packages', { withFileTypes: true }).filter((entry) => entry.isDirectory()).forEach(({ name }) => fs.rmSync('packages/' + name + '/node_modules', { recursive: true, force: true }));\"",
     "postinstall": "npm run prettier:postinstall",
     "prettier:postinstall": "prettier --write **/package.json **/package-lock.json",
     "check": "npm run check:lint ; npm run check:prettier ; npm run check:types",
