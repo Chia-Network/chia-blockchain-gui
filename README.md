@@ -41,9 +41,9 @@ This monorepo consists of the following packages:
 
 To install an NPM package, please navigate to the **root directory** of this repo.
 
-- To install `lodash` for **all** packages: `npx lerna add lodash`
-- To install `lodash` for **single** package: `npx lerna add lodash --scope=@chia-network/icons`
-- To install as a dev dependency, add `--dev`
+- To install `lodash` for **all** packages: `npm install lodash --workspaces`
+- To install `lodash` for **single** package: `npm install lodash --workspace=@chia-network/icons`
+- To install as a dev dependency, add `--save-dev`
 
 After adding a new NPM package, please **pin down the package version**. This is done to lower the possibility of supply chain attacks.
 
@@ -110,9 +110,9 @@ Do not edit files directly in the repo, but instead please head over to our [Cro
 
 ## Troubleshooting
 
-- **`npm install` in the root directory does not install packages correctly (Or other Lerna issues)**
+- **`npm install` in the root directory does not install packages correctly (Or other workspace issues)**
 
-  Please run `npx lerna clean -y && rm -rf node_modules && npm install && npx lerna bootstrap`
+  Please run `npm run clean && rm -rf node_modules && npm install`
 
 - **`npm run dev:gui` fails to start the app without providing a reason**
 
