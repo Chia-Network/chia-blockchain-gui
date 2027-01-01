@@ -31,6 +31,15 @@ export type LatencyData = {
 };
 export type MissingSignagePointsRecord = [number, number]; // [timestamp, count of missing sps]
 
+// Partials of one pool since the farmer started
+export type PartialStats = {
+  valid: number;
+  stale: number;
+  invalid: number;
+  insufficient: number;
+  missing: number;
+};
+
 export default class Farmer extends Service {
   // last FARMING_INFO_MAX_ITEMS farming info
   private newFarmingInfo: NewFarmingInfo[] = [];
@@ -45,23 +54,13 @@ export default class Farmer extends Service {
 
   private totalPlotsPassingFilter: number = 0;
 
-  private latestPartialStats = {
-    time: new Date(),
-    valid: 0,
-    stale: 0,
-    invalid: 0,
-    insufficient: 0,
-    missing: 0,
-  };
+  // Latest partials per pool, keyed by p2SingletonPuzzleHash
+  private latestPartialStats: Record<string, PartialStats> = {};
 
-  // This is used to reset partial stats.
-  private partialStatsOffset = {
+  // This is used to reset partial stats. Pools without an entry started after the reset.
+  private partialStatsOffset: { resetTime: Date; byPool: Record<string, PartialStats> } = {
     resetTime: new Date(),
-    valid: 0,
-    stale: 0,
-    invalid: 0,
-    insufficient: 0,
-    missing: 0,
+    byPool: {},
   };
 
   constructor(client: Client, options?: Options) {
@@ -243,14 +242,18 @@ export default class Farmer extends Service {
 
   async getPoolState() {
     const res = await this.command<{ poolState: PoolState[] }>('get_pool_state');
-    this.latestPartialStats = {
-      time: new Date(),
-      valid: res.poolState.reduce((acc, val) => acc + val.validPartialsSinceStart, 0),
-      stale: res.poolState.reduce((acc, val) => acc + val.stalePartialsSinceStart, 0),
-      invalid: res.poolState.reduce((acc, val) => acc + val.invalidPartialsSinceStart, 0),
-      insufficient: res.poolState.reduce((acc, val) => acc + val.insufficientPartialsSinceStart, 0),
-      missing: res.poolState.reduce((acc, val) => acc + val.missingPartialsSinceStart, 0),
-    };
+    this.latestPartialStats = Object.fromEntries(
+      res.poolState.map((pool) => [
+        pool.p2SingletonPuzzleHash,
+        {
+          valid: pool.validPartialsSinceStart,
+          stale: pool.stalePartialsSinceStart,
+          invalid: pool.invalidPartialsSinceStart,
+          insufficient: pool.insufficientPartialsSinceStart,
+          missing: pool.missingPartialsSinceStart,
+        },
+      ]),
+    );
     return res;
   }
 
@@ -261,11 +264,7 @@ export default class Farmer extends Service {
   resetPartialStats() {
     this.partialStatsOffset = {
       resetTime: new Date(),
-      valid: this.latestPartialStats.valid,
-      stale: this.latestPartialStats.stale,
-      invalid: this.latestPartialStats.invalid,
-      insufficient: this.latestPartialStats.insufficient,
-      missing: this.latestPartialStats.missing,
+      byPool: this.latestPartialStats,
     };
   }
 
