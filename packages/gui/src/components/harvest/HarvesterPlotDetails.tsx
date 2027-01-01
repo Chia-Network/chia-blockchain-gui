@@ -1,11 +1,18 @@
 import { HarvesterInfo } from '@chia-network/api';
-import { Flex, getSemanticColors } from '@chia-network/core';
+import { Flex, getSemanticColors, Tooltip } from '@chia-network/core';
 import { Trans } from '@lingui/macro';
 import { Box, Paper, Typography } from '@mui/material';
 import { alpha, useTheme, type Palette } from '@mui/material/styles';
 import * as React from 'react';
 
 import { DoughnutChartData, PurePlotDetailsChart } from './PlotDetailsChart';
+
+// v2 plot groups from farmers that predate protocol 0.0.40 have no k-size
+const UNKNOWN_K_SIZE = 0;
+
+function formatKSize(kSize: number) {
+  return kSize === UNKNOWN_K_SIZE ? 'K?' : `K${kSize}`;
+}
 
 function plotDetailSwatches(palette: Palette) {
   const semantic = getSemanticColors(palette);
@@ -18,7 +25,10 @@ function plotDetailSwatches(palette: Palette) {
   const mutedStrong = alpha(palette.text.primary, palette.mode === 'dark' ? 0.45 : 0.28);
 
   const kSizeColors: Record<number, string> = {
+    [UNKNOWN_K_SIZE]: muted,
     25: muted,
+    // v2 plots on mainnet
+    28: secondary,
     31: mutedStrong,
     32: primaryDark,
     33: alpha(primary, 0.55),
@@ -92,7 +102,7 @@ function HarvesterPlotDetails(props: HarvesterPlotDetailsProps) {
     for (let i = 0; i < plots.length; i++) {
       const p = plots[i];
       const cl = p.compressionLevel || 0;
-      const s = +p.size;
+      const s = p.size ?? UNKNOWN_K_SIZE;
 
       plotsByCompression[cl] = (plotsByCompression[cl] || 0) + 1;
       plotsBySize[s] = (plotsBySize[s] || 0) + 1;
@@ -109,7 +119,7 @@ function HarvesterPlotDetails(props: HarvesterPlotDetailsProps) {
       const count = plotsBySize[kSize];
       const percentage = (count / totalPlots) * 100;
       const bgColor = swatches.kSize(kSize);
-      kSizeData.labels.push(`K${kSize}`);
+      kSizeData.labels.push(formatKSize(kSize));
       kSizeData.data.push(count);
       kSizeData.colors.push(bgColor);
 
@@ -154,7 +164,20 @@ function HarvesterPlotDetails(props: HarvesterPlotDetailsProps) {
                 borderRadius: '3px',
               }}
             />
-            K{kSize} {count} {Math.round(percentage)}%
+            {kSize === UNKNOWN_K_SIZE ? (
+              <Tooltip
+                title={
+                  <Trans>
+                    This farmer version does not report the k-size of PoS v2 plots. Update the farmer to see it.
+                  </Trans>
+                }
+              >
+                <span>{formatKSize(kSize)}</span>
+              </Tooltip>
+            ) : (
+              formatKSize(kSize)
+            )}{' '}
+            {count} {Math.round(percentage)}%
           </Typography>
           <Box sx={{ paddingLeft: 2, position: 'relative' }}>
             <div
