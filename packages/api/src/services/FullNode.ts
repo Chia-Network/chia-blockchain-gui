@@ -3,6 +3,7 @@ import type BlockHeader from '../@types/BlockHeader';
 import type BlockRecord from '../@types/BlockRecord';
 import type BlockchainState from '../@types/BlockchainState';
 import type Connection from '../@types/Connection';
+import type ConsensusConstants from '../@types/ConsensusConstants';
 import type FeeEstimate from '../@types/FeeEstimate';
 import SpendBundle from '../@types/SpendBundle';
 import Client from '../Client';
@@ -27,6 +28,10 @@ export default class FullNode extends Service {
 
   async getBlockchainState() {
     return this.command<{ blockchainState: BlockchainState }>('get_blockchain_state');
+  }
+
+  async getConstants() {
+    return this.command<{ constants: ConsensusConstants }>('get_constants');
   }
 
   async getConnections() {

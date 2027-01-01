@@ -120,6 +120,7 @@ export const {
   useCloseFullNodeConnectionMutation,
   useGetBlockQuery,
   useGetBlockRecordQuery,
+  useGetConsensusConstantsQuery,
   useGetFeeEstimateQuery,
   usePushTxMutation,
 } = fullNode;

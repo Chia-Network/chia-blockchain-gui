@@ -137,6 +137,10 @@ export const fullNodeApi = apiWithTag.injectEndpoints({
       transformResponse: (response) => response.block,
     }),
 
+    getConsensusConstants: query(build, FullNode, 'getConstants', {
+      transformResponse: (response) => response.constants,
+    }),
+
     getBlockRecord: query(build, FullNode, 'getBlockRecord', {
       transformResponse: (response) => response.blockRecord,
     }),
@@ -161,6 +165,7 @@ export const {
   useCloseFullNodeConnectionMutation,
   useGetBlockQuery,
   useGetBlockRecordQuery,
+  useGetConsensusConstantsQuery,
   useGetFeeEstimateQuery,
   usePushTxMutation,
 } = fullNodeApi;
